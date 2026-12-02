@@ -1,59 +1,51 @@
 # MK1300 V2 RGB Mapping Recovery
 
-This project documents and packages a Windows utility for correcting the RGB LED association on the ANT Esports MK1300 V2. It targets the lighting addresses only. It does not repair keyboard input, alter keycodes, write keymap layers, flash firmware, or issue factory-reset commands.
+## Scope
 
-## What was found
+This is a software-side RGB mapping workaround for the ANT Esports MK1300 V2. It is intended for a keyboard whose key input works but whose RGB colours are routed to the wrong physical keys. It does not repair HID input, change keycodes, flash firmware, reset the keyboard, or write a keymap as part of RGB recovery.
 
-- The keyboard exposes a vendor HID configuration interface: VID `36AE`, PID `FE9C`, interface 2, usage page `FF00`, usage `02` on the observed unit.
-- The driver sends the manufacturer's per-LED RGB command using a direct LED index. The final RGB recovery path maps a physical MK1300 key to that index; it does not use the MK4100 index as the hardware address.
-- The operator visually confirmed the initial direct sequence: LED 28 → Esc, 29 → 1, 30 → 2, 31 → 3, 32 → 4, 33 → 5, 34 → 6. The rest of the included full-layout profile reflects the operator-supplied mapping table. Users should validate their own hardware revision visually before applying a profile.
-- HID acknowledgements show that a report was exchanged. They do not prove which physical LED illuminated.
-- The protocol path inspected here exposes RGB writes and acknowledgements, but no command to read an LED's current RGB value back from the keyboard.
+## Findings and evidence
 
-The bundled profile is `mk1300/default_led_mapping.json`. Its device serial number is intentionally blank so this public copy does not identify one person's keyboard. The Control Center can still bind an imported or saved profile to a serial locally.
+- The observed keyboard enumerated as VID `36AE`, PID `FE9C`; its vendor configuration interface was interface 2, usage page `FF00`, usage `02`. Windows may enumerate multiple interfaces for the same device.
+- The RGB path sends a per-LED colour command addressed by an MK1300 LED index. The correction is an explicit mapping from physical MK1300 key to that direct LED index. MK4100 indices belong to the comparison layout and are not used as the final device RGB address.
+- The operator visually confirmed this initial sequence: LED 28 → Esc, 29 → 1, 30 → 2, 31 → 3, 32 → 4, 33 → 5, 34 → 6. Remaining bundled entries come from the operator-provided mapping. They have not all been independently measured by the project author.
+- A successful HID reply shows that a report was exchanged. It cannot prove which physical LED visibly changed. The driver has no RGB-state readback command.
+- The software's mapping routes direct colour writes and software-generated lighting frames. The keyboard's built-in hardware effects continue to use the firmware's own mapping.
 
-## Download
+The exact historical cause of the key/LED mismatch is unknown. The project fixes the observed software association by explicitly routing each mapped physical key to its MK1300 LED index; it does not claim to repair or replace keyboard firmware.
 
-The checked-in standalone files are under `dist/`:
+## Mapping profile
 
-1. `MK1300-Control-Center-CapsSnapshot.exe` — the Windows GUI, including direct RGB mapping, software animations, profiles, software text macros, and guarded Base/Fn key-layer editing.
-2. `MK1300-Caps-Lock-Monitor.exe` — a small hidden companion that polls Windows Caps Lock while the GUI is closed.
-3. `Start-MK1300-Caps-Lock-Monitor.bat` — launches the companion from the same folder or `%APPDATA%\mk1300-linux`.
+The profile is [`mk1300/default_led_mapping.json`](mk1300/default_led_mapping.json), with `mapping_kind` set to `led_index_to_physical_key`. Its serial number is blank in this public copy to avoid publishing an individual's device identifier. The Control Center can associate a local profile with the connected serial when available.
 
-Python is required only to build the executables, not to run them.
+The default file contains the mapping supplied during this recovery. The `verified` field is profile metadata supplied with those entries; it should not be read as a claim that the project author visually tested every LED. Confirm uncertain entries on the target device with **Test LED**, record the visible physical key, and export a profile backup.
 
-## Setup
+## Included Windows files
 
-1. Connect the MK1300 V2 and run `MK1300-Control-Center-CapsSnapshot.exe`.
-2. Check or import the direct LED-to-physical-key mapping on **RGB mapping recovery**. Confirm uncertain positions visually with **Test LED**.
-3. Choose the software lighting pattern or custom colours you want and apply them. The Control Center saves the Caps key's last software RGB colour to `%APPDATA%\mk1300-linux\caps_monitor.json`.
-4. Put `MK1300-Caps-Lock-Monitor.exe` beside the BAT file, or copy the helper to `%APPDATA%\mk1300-linux\MK1300-Caps-Lock-Monitor.exe`.
-5. Run the BAT to start the monitor. To run it after each sign-in, copy the BAT into the per-user Startup folder (`Win+R`, type `shell:startup`, press Enter).
-6. The monitor writes a temporary RGB snapshot to `%APPDATA%\mk1300-linux\caps_monitor_snapshot.json` when Caps Lock turns on, sets the mapped LED to white, then restores the saved RGB when Caps Lock turns off. It removes the snapshot after a successful restore.
+- `dist/MK1300-Control-Center-CapsSnapshot.exe` — mapping recovery, pattern/custom colour controls, software animations, and the broader Control Center features.
+- `dist/MK1300-Caps-Lock-Monitor.exe` with `dist/Start-MK1300-Caps-Lock-Monitor.bat` — optional background Caps Lock colour helper.
 
-If there is no saved Caps colour profile, the monitor waits instead of guessing a colour. That avoids the previous Sunset Dusk fallback, which restored Caps to red (`245, 12, 0`) even when that was not the selected colour.
+Python is needed only to build the executables, not to run them.
 
-Logs are written to `%APPDATA%\mk1300-linux\caps_monitor.log`. Remove the BAT from Startup and end `MK1300-Caps-Lock-Monitor` in Task Manager to disable it.
+## Caps Lock colour helper
 
-## Caps colour snapshot limits
+Apply a lighting pattern or custom colours in the Control Center first. It stores the Caps LED index and the last software colour known to the app in `%APPDATA%\mk1300-linux\caps_monitor.json`. Run the monitor directly or put the supplied BAT in the current user's Startup folder to start it at sign-in.
 
-The snapshot is the last RGB value known to the Control Center. The keyboard protocol does not provide RGB readback, so no software can capture an arbitrary colour set by an unrelated RGB application unless that application also writes its value into the shared profile. The monitor must run in the background to observe Caps Lock changes. It does not run in keyboard firmware.
+When Caps Lock turns on, the helper writes white to the mapped Caps LED and saves a temporary copy of the stored RGB value. When Caps Lock turns off, it restores that saved RGB value. Logs are at `%APPDATA%\mk1300-linux\caps_monitor.log`. Remove the BAT from Startup and stop the monitor process to disable it.
 
-The helper restores a static RGB value. It cannot resume a hardware animation at its exact phase for one key, and software-driven animations require the Control Center to remain open. Use the helper with a static software lighting state when exact colour restoration matters.
+The helper does not run in keyboard firmware; it must be running in Windows. Because the keyboard does not report current RGB values, the saved colour is only the last value written by this Control Center. It cannot capture a colour chosen in another app, nor resume a hardware or software animation at the same phase. For predictable restore, use a static software lighting state and leave the Control Center's saved colour current.
 
-## Build from source
+## Build
 
-On Windows with Python and PyInstaller available, run:
+On Windows with Python and PyInstaller installed, run:
 
 ```bat
 windows\build-rgb-recovery.bat
 ```
 
-This builds the GUI and monitor as one-file Windows executables and copies the startup BAT into `dist/`.
+## Safety
 
-## Safety scope
-
-- No firmware flashing or factory reset is part of this project.
-- RGB mapping writes affect LED colour data only.
-- Base/Fn key-layer tools are separate, explicitly confirmed operations; they are not needed for RGB recovery.
-- Do not treat HID response text as visual confirmation. Observe the keyboard and record verified mappings.
+- RGB mapping writes only LED colour data.
+- Firmware/bootloader writes and factory reset are not part of the RGB recovery path; firmware/bootloader command `0x55` is blocked in the driver.
+- Base/Fn key-layer editing is a separate function and is not needed to recover RGB mapping.
+- Test results require visual confirmation at the keyboard; don't treat report acknowledgements as physical LED identification.

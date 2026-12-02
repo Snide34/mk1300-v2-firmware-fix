@@ -11,7 +11,7 @@ The RGB mapping page works directly with MK1300 V2 LED indices and physical MK13
 5. Lighting patterns, custom colours, and software animations route each physical key's colour to its confirmed LED index. The application sends software animation frames while it remains open. Physical keys without a verified binding stay dark.
 6. **On-board hardware effects still use the keyboard firmware's built-in LED mapping** and cannot use the software profile.
 
-The current profile starts with the user's tested sequence: 28→Esc, 29→1, 30→2, 31→3, 32→4, 33→5, and 34→6. Other indices must be tested and recorded before the utility will use them in mapped lighting.
+The user visually checked this starting sequence: 28→Esc, 29→1, 30→2, 31→3, 32→4, 33→5, and 34→6. The public default profile also contains the user's supplied mappings for the rest of the layout; visually verify uncertain entries on your own unit before relying on them. Only entries marked verified are used by mapped lighting.
 
 ## Limits
 
