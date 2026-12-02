@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "device": "ANT Esports MK1300 V2",
+  "serial_number": "",
+  "mapping_kind": "virtual_to_physical_key",
+  "source_layout": "OEM JYK200 104M full-size layout",
+  "target_layout": "OEM JYK61 compact MK1300 V2 layout",
+  "binding_source": "User-confirmed from sdcx-tech.com",
+  "entries": [
+    {
+      "virtual_key": "0",
+      "source_key_index": 31,
+      "physical_key": "3",
+      "led_index": 31,
+      "verified": true,
+      "status": "User-tested LED 31; physical 3 illuminated",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "7",
+      "source_key_index": 28,
+      "physical_key": "Esc",
+      "led_index": 28,
+      "verified": true,
+      "status": "User-tested LED 28; physical Esc illuminated",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "8",
+      "source_key_index": 29,
+      "physical_key": "1",
+      "led_index": 29,
+      "verified": true,
+      "status": "User-tested LED 29; physical 1 illuminated",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "9",
+      "source_key_index": 30,
+      "physical_key": "2",
+      "led_index": 30,
+      "verified": true,
+      "status": "User-tested LED 30; physical 2 illuminated",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "-",
+      "source_key_index": 32,
+      "physical_key": "4",
+      "led_index": 32,
+      "verified": true,
+      "status": "User-tested LED 32; physical 4 illuminated",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "=",
+      "source_key_index": 33,
+      "physical_key": "5",
+      "led_index": 33,
+      "verified": true,
+      "status": "User-tested LED 33; physical 5 illuminated",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Backspace",
+      "source_key_index": 34,
+      "physical_key": "6",
+      "led_index": 34,
+      "verified": true,
+      "status": "User-tested LED 34; physical 6 illuminated",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Y",
+      "source_key_index": 48,
+      "physical_key": "Tab",
+      "led_index": 42,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "U",
+      "source_key_index": 49,
+      "physical_key": "Q",
+      "led_index": 43,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "I",
+      "source_key_index": 50,
+      "physical_key": "W",
+      "led_index": 44,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "O",
+      "source_key_index": 51,
+      "physical_key": "E",
+      "led_index": 45,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "P",
+      "source_key_index": 52,
+      "physical_key": "R",
+      "led_index": 46,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "[",
+      "source_key_index": 53,
+      "physical_key": "T",
+      "led_index": 47,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "]",
+      "source_key_index": 54,
+      "physical_key": "Y",
+      "led_index": 48,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "G",
+      "source_key_index": 68,
+      "physical_key": "CapsLock",
+      "led_index": 63,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "H",
+      "source_key_index": 69,
+      "physical_key": "A",
+      "led_index": 64,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "J",
+      "source_key_index": 70,
+      "physical_key": "S",
+      "led_index": 65,
+      "verified": false,
+      "status": "OEM JYK61 candidate; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "K",
+      "source_key_index": 71,
+      "physical_key": "D",
+      "led_index": 66,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "L",
+      "source_key_index": 72,
+      "physical_key": "F",
+      "led_index": 67,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": ";",
+      "source_key_index": 73,
+      "physical_key": "G",
+      "led_index": 68,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "'",
+      "source_key_index": 74,
+      "physical_key": "H",
+      "led_index": 69,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Enter",
+      "source_key_index": 76,
+      "physical_key": "K",
+      "led_index": 71,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "N",
+      "source_key_index": 91,
+      "physical_key": "Left Shift",
+      "led_index": 84,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "M",
+      "source_key_index": 92,
+      "physical_key": "Z",
+      "led_index": 86,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Comma",
+      "source_key_index": 93,
+      "physical_key": "X",
+      "led_index": 87,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Period",
+      "source_key_index": 94,
+      "physical_key": "C",
+      "led_index": 88,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Slash",
+      "source_key_index": 95,
+      "physical_key": "V",
+      "led_index": 89,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Right Shift",
+      "source_key_index": 97,
+      "physical_key": "N",
+      "led_index": 91,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Menu",
+      "source_key_index": 117,
+      "physical_key": "Win",
+      "led_index": 106,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Right Ctrl",
+      "source_key_index": 118,
+      "physical_key": "Alt",
+      "led_index": null,
+      "verified": false,
+      "status": "Target OEM LED address unresolved",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Fn",
+      "source_key_index": 116,
+      "physical_key": "Ctrl",
+      "led_index": null,
+      "verified": false,
+      "status": "Target OEM LED address unresolved",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Insert",
+      "source_key_index": 35,
+      "physical_key": "7",
+      "led_index": null,
+      "verified": false,
+      "status": "LED address unresolved; former index 28 is confirmed as a different physical key",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Home",
+      "source_key_index": 36,
+      "physical_key": "8",
+      "led_index": null,
+      "verified": false,
+      "status": "LED address unresolved; former index 29 is confirmed as a different physical key",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Page Up",
+      "source_key_index": 37,
+      "physical_key": "9",
+      "led_index": null,
+      "verified": false,
+      "status": "LED address unresolved; former index 30 is confirmed as a different physical key",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Delete",
+      "source_key_index": 56,
+      "physical_key": "U",
+      "led_index": 49,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "End",
+      "source_key_index": 57,
+      "physical_key": "I",
+      "led_index": 50,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Page Down",
+      "source_key_index": 58,
+      "physical_key": "O",
+      "led_index": 51,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Up",
+      "source_key_index": 99,
+      "physical_key": "M",
+      "led_index": 92,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Left",
+      "source_key_index": 119,
+      "physical_key": "Space",
+      "led_index": 111,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Down",
+      "source_key_index": 120,
+      "physical_key": "Alt",
+      "led_index": null,
+      "verified": false,
+      "status": "Target OEM LED address unresolved",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Right",
+      "source_key_index": 121,
+      "physical_key": "Menu",
+      "led_index": 117,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num Lock",
+      "source_key_index": 38,
+      "physical_key": "0)",
+      "led_index": null,
+      "verified": false,
+      "status": "LED address unresolved; former index 31 is confirmed as a different physical key",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num /",
+      "source_key_index": 39,
+      "physical_key": "-_",
+      "led_index": null,
+      "verified": false,
+      "status": "LED address unresolved; former index 32 is confirmed as a different physical key",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num *",
+      "source_key_index": 40,
+      "physical_key": "=+",
+      "led_index": null,
+      "verified": false,
+      "status": "Observed test: LED 33 illuminates physical 5; target LED address for =+ remains unresolved",
+      "user_confirmed": true,
+      "observed_led_index": 33,
+      "observed_physical_key": "5"
+    },
+    {
+      "virtual_key": "Num -",
+      "source_key_index": 41,
+      "physical_key": "Backspace",
+      "led_index": null,
+      "verified": false,
+      "status": "Observed test: LED 34 illuminates physical 6; target LED address for Backspace remains unresolved",
+      "user_confirmed": true,
+      "observed_led_index": 34,
+      "observed_physical_key": "6"
+    },
+    {
+      "virtual_key": "Num 7",
+      "source_key_index": 59,
+      "physical_key": "P",
+      "led_index": 52,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 8",
+      "source_key_index": 60,
+      "physical_key": "[{",
+      "led_index": 53,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 9",
+      "source_key_index": 61,
+      "physical_key": "]}",
+      "led_index": 54,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num +",
+      "source_key_index": 62,
+      "physical_key": "\\|",
+      "led_index": 55,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 4",
+      "source_key_index": 80,
+      "physical_key": "L",
+      "led_index": 72,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 5",
+      "source_key_index": 81,
+      "physical_key": ";:",
+      "led_index": 73,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 6",
+      "source_key_index": 82,
+      "physical_key": "\"'",
+      "led_index": 74,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 1",
+      "source_key_index": 101,
+      "physical_key": ",<",
+      "led_index": 93,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 2",
+      "source_key_index": 102,
+      "physical_key": ".>",
+      "led_index": 94,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 3",
+      "source_key_index": 103,
+      "physical_key": "/?",
+      "led_index": 95,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num Enter",
+      "source_key_index": 104,
+      "physical_key": "Right Shift",
+      "led_index": 97,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num 0",
+      "source_key_index": 123,
+      "physical_key": "Right Ctrl",
+      "led_index": 118,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    },
+    {
+      "virtual_key": "Num .",
+      "source_key_index": 124,
+      "physical_key": "Fn",
+      "led_index": 116,
+      "verified": false,
+      "status": "Address from MK1300 OEM JYK61 profile; visually unverified",
+      "user_confirmed": true
+    }
+  ],
+  "unmapped_virtual_keys": [
+    "~",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "Print",
+    "Scroll",
+    "Pause",
+    "Esc",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "Tab",
+    "Q",
+    "W",
+    "E",
+    "R",
+    "T",
+    "Backslash",
+    "Caps",
+    "A",
+    "S",
+    "D",
+    "F",
+    "Left Shift",
+    "Z",
+    "X",
+    "C",
+    "V",
+    "Left Ctrl",
+    "Left Win",
+    "Left Alt",
+    "Space",
+    "Right Alt",
+    "B"
+  ],
+  "import_mode": "test_only"
+}

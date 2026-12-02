@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "device": "ANT Esports MK1300 V2",
+  "serial_number": "",
+  "mapping_kind": "led_index_to_physical_key",
+  "layout": "MK1300 V2 physical keyboard",
+  "entries": [
+    { "led_index": 28, "physical_key": "Esc", "verified": true },
+    { "led_index": 29, "physical_key": "1", "verified": true },
+    { "led_index": 30, "physical_key": "2", "verified": true },
+    { "led_index": 31, "physical_key": "3", "verified": true },
+    { "led_index": 32, "physical_key": "4", "verified": true },
+    { "led_index": 33, "physical_key": "5", "verified": true },
+    { "led_index": 34, "physical_key": "6", "verified": true }
+  ]
+}

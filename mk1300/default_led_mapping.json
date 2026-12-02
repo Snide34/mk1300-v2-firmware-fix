@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "device": "ANT Esports MK1300 V2",
+  "serial_number": "",
+  "mapping_kind": "led_index_to_physical_key",
+  "layout": "MK1300 V2 direct LED-index to physical-key profile",
+  "entries": [
+    {
+      "led_index": 28,
+      "physical_key": "Esc",
+      "verified": true
+    },
+    {
+      "led_index": 29,
+      "physical_key": "1",
+      "verified": true
+    },
+    {
+      "led_index": 30,
+      "physical_key": "2",
+      "verified": true
+    },
+    {
+      "led_index": 31,
+      "physical_key": "3",
+      "verified": true
+    },
+    {
+      "led_index": 32,
+      "physical_key": "4",
+      "verified": true
+    },
+    {
+      "led_index": 33,
+      "physical_key": "5",
+      "verified": true
+    },
+    {
+      "led_index": 34,
+      "physical_key": "6",
+      "verified": true
+    },
+    {
+      "led_index": 35,
+      "physical_key": "7",
+      "verified": true
+    },
+    {
+      "led_index": 36,
+      "physical_key": "8",
+      "verified": true
+    },
+    {
+      "led_index": 37,
+      "physical_key": "9",
+      "verified": true
+    },
+    {
+      "led_index": 38,
+      "physical_key": "0",
+      "verified": true
+    },
+    {
+      "led_index": 39,
+      "physical_key": "-",
+      "verified": true
+    },
+    {
+      "led_index": 40,
+      "physical_key": "=",
+      "verified": true
+    },
+    {
+      "led_index": 41,
+      "physical_key": "←",
+      "verified": true
+    },
+    {
+      "led_index": 48,
+      "physical_key": "Tab",
+      "verified": true
+    },
+    {
+      "led_index": 49,
+      "physical_key": "Q",
+      "verified": true
+    },
+    {
+      "led_index": 50,
+      "physical_key": "W",
+      "verified": true
+    },
+    {
+      "led_index": 51,
+      "physical_key": "E",
+      "verified": true
+    },
+    {
+      "led_index": 52,
+      "physical_key": "R",
+      "verified": true
+    },
+    {
+      "led_index": 53,
+      "physical_key": "T",
+      "verified": true
+    },
+    {
+      "led_index": 54,
+      "physical_key": "Y",
+      "verified": true
+    },
+    {
+      "led_index": 56,
+      "physical_key": "U",
+      "verified": true
+    },
+    {
+      "led_index": 57,
+      "physical_key": "I",
+      "verified": true
+    },
+    {
+      "led_index": 58,
+      "physical_key": "O",
+      "verified": true
+    },
+    {
+      "led_index": 59,
+      "physical_key": "P",
+      "verified": true
+    },
+    {
+      "led_index": 60,
+      "physical_key": "[",
+      "verified": true
+    },
+    {
+      "led_index": 61,
+      "physical_key": "]",
+      "verified": true
+    },
+    {
+      "led_index": 62,
+      "physical_key": "\\",
+      "verified": true
+    },
+    {
+      "led_index": 68,
+      "physical_key": "Caps",
+      "verified": true
+    },
+    {
+      "led_index": 69,
+      "physical_key": "A",
+      "verified": true
+    },
+    {
+      "led_index": 70,
+      "physical_key": "S",
+      "verified": true
+    },
+    {
+      "led_index": 71,
+      "physical_key": "D",
+      "verified": true
+    },
+    {
+      "led_index": 72,
+      "physical_key": "F",
+      "verified": true
+    },
+    {
+      "led_index": 73,
+      "physical_key": "G",
+      "verified": true
+    },
+    {
+      "led_index": 74,
+      "physical_key": "H",
+      "verified": true
+    },
+    {
+      "led_index": 75,
+      "physical_key": "J",
+      "verified": true
+    },
+    {
+      "led_index": 76,
+      "physical_key": "K",
+      "verified": true
+    },
+    {
+      "led_index": 80,
+      "physical_key": "L",
+      "verified": true
+    },
+    {
+      "led_index": 81,
+      "physical_key": ";",
+      "verified": true
+    },
+    {
+      "led_index": 82,
+      "physical_key": "'",
+      "verified": true
+    },
+    {
+      "led_index": 83,
+      "physical_key": "Enter",
+      "verified": true
+    },
+    {
+      "led_index": 91,
+      "physical_key": "Shift Left",
+      "verified": true
+    },
+    {
+      "led_index": 92,
+      "physical_key": "Z",
+      "verified": true
+    },
+    {
+      "led_index": 93,
+      "physical_key": "X",
+      "verified": true
+    },
+    {
+      "led_index": 94,
+      "physical_key": "C",
+      "verified": true
+    },
+    {
+      "led_index": 95,
+      "physical_key": "V",
+      "verified": true
+    },
+    {
+      "led_index": 96,
+      "physical_key": "B",
+      "verified": true
+    },
+    {
+      "led_index": 97,
+      "physical_key": "N",
+      "verified": true
+    },
+    {
+      "led_index": 99,
+      "physical_key": "M",
+      "verified": true
+    },
+    {
+      "led_index": 101,
+      "physical_key": "<",
+      "verified": true
+    },
+    {
+      "led_index": 102,
+      "physical_key": ">",
+      "verified": true
+    },
+    {
+      "led_index": 103,
+      "physical_key": "?",
+      "verified": true
+    },
+    {
+      "led_index": 104,
+      "physical_key": "Shift Right",
+      "verified": true
+    },
+    {
+      "led_index": 116,
+      "physical_key": "Ctrl Left",
+      "verified": true
+    },
+    {
+      "led_index": 117,
+      "physical_key": "Win",
+      "verified": true
+    },
+    {
+      "led_index": 118,
+      "physical_key": "Alt Left",
+      "verified": true
+    },
+    {
+      "led_index": 119,
+      "physical_key": "Space",
+      "verified": true
+    },
+    {
+      "led_index": 120,
+      "physical_key": "Alt Right",
+      "verified": true
+    },
+    {
+      "led_index": 121,
+      "physical_key": "Menu",
+      "verified": true
+    },
+    {
+      "led_index": 123,
+      "physical_key": "Ctrl Right",
+      "verified": true
+    },
+    {
+      "led_index": 124,
+      "physical_key": "Fn",
+      "verified": true
+    }
+  ]
+}
