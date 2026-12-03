@@ -706,13 +706,15 @@ class MK1300App:
                 f'Write the selected pattern to {len(writes)} confirmed MK1300 LED indices using their observed physical keys? Unconfirmed indices will be skipped.\n\n'
                 f'Keyboard serial: {serial or "not reported by HID"}. Current lighting state cannot be restored automatically; reapply the previous effect afterward.'):
             return
-        self._save_caps_monitor_config()
         def write():
             self.driver.set_oem_light_effect_mode(self.user_light_mode)
             self.software_lighting_active=True
             for led_index,rgb in writes:
                 self.driver.set_key_color(led_index,*rgb)
-        self.run_device(write,lambda:self.log(f'Applied the selected pattern through {len(writes)} direct MK1300 LED-to-key mappings.'))
+        def applied():
+            self._save_caps_monitor_config()
+            self.log(f'Applied the selected pattern through {len(writes)} direct MK1300 LED-to-key mappings.')
+        self.run_device(write,applied)
 
     def export_rgb_profile(self):
         path=filedialog.asksaveasfilename(title='Export direct MK1300 LED profile',defaultextension='.json',filetypes=[('JSON profile','*.json')])
@@ -857,9 +859,11 @@ class MK1300App:
         if not hasattr(self,'current_pattern'): messagebox.showinfo('Choose pattern','Select a lighting pattern first.'); return
         brightness=max(0,min(100,int(self.brightness.get())))/100
         self.software_color_brightness=brightness
-        self._save_caps_monitor_config()
         rgb=self._make_rgb_buffer(self.colors, brightness)
-        self.run_device(lambda:self._apply_rgb_buffer(rgb),lambda:self.log('Pattern applied.'))
+        def write():
+            self._apply_rgb_buffer(rgb)
+            self._save_caps_monitor_config()
+        self.run_device(write,lambda:self.log('Pattern applied; Caps Lock restore colour updated.'))
 
     def _use_brand_color(self,hexc):
         self.paint=hexc; self.paint_swatch.configure(bg=hexc)
@@ -871,10 +875,12 @@ class MK1300App:
         if not fn: return
         self.colors=[c.to_tuple() for c in fn(KEYBOARD_LAYOUT)]; self._draw_keyboard()
         self.software_color_brightness=1.0
-        self._save_caps_monitor_config()
         if self.connected:
             rgb=self._make_rgb_buffer(self.colors,1.0)
-            self.run_device(lambda:self._apply_rgb_buffer(rgb),lambda:self.log(f'{name} logo applied through the loaded RGB mapping.'))
+            def write():
+                self._apply_rgb_buffer(rgb)
+                self._save_caps_monitor_config()
+            self.run_device(write,lambda:self.log(f'{name} logo applied through the loaded RGB mapping; Caps Lock restore colour updated.'))
         else:
             self.log(f'{name} logo painted — connect the keyboard to send it.')
 
@@ -882,10 +888,12 @@ class MK1300App:
         """Turn every key black (software off)."""
         self.colors=[(0,0,0) for _ in KEYBOARD_LAYOUT]; self._draw_keyboard()
         self.software_color_brightness=1.0
-        self._save_caps_monitor_config()
         if self.connected:
             rgb=self._make_rgb_buffer(self.colors,1.0)
-            self.run_device(lambda:self._apply_rgb_buffer(rgb),lambda:self.log('Lights off.'))
+            def write():
+                self._apply_rgb_buffer(rgb)
+                self._save_caps_monitor_config()
+            self.run_device(write,lambda:self.log('Lights off; Caps Lock restore colour updated.'))
         else:
             self.log('Lights off (preview only — connect to turn the keyboard off).')
 
@@ -950,9 +958,11 @@ class MK1300App:
     def apply_custom(self):
         brightness=max(0,min(100,int(self.paint_brightness.get())))/100
         self.software_color_brightness=brightness
-        self._save_caps_monitor_config()
         flat=self._make_rgb_buffer(self.colors,brightness)
-        self.run_device(lambda:self._apply_rgb_buffer(flat),lambda:self.log('Custom colours applied.'))
+        def write():
+            self._apply_rgb_buffer(flat)
+            self._save_caps_monitor_config()
+        self.run_device(write,lambda:self.log('Custom colours applied; Caps Lock restore colour updated.'))
 
     def _build_key_functions(self):
         f=ttk.Frame(self.tab_key_functions,padding=16); f.pack(fill='both',expand=True)

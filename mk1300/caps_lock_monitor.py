@@ -134,14 +134,17 @@ def run() -> None:
                                 restore_rgb = tuple(updated["restore_rgb"])
                                 log(f"Reloaded saved Caps LED {led_index} and restore colour.")
                                 if previous is True:
-                                    # The Control Center can apply a new theme while Caps Lock
-                                    # is on. The keyboard has no RGB readback, so the newly
-                                    # saved theme colour is the authoritative restore baseline.
+                                    # A newly applied theme replaces the previous restore
+                                    # colour even while Caps Lock is on.
                                     if old_led_index != led_index:
                                         old_rgb = read_snapshot(expected_serial, old_led_index) or old_restore_rgb
                                         driver.set_key_color(old_led_index, *old_rgb)
                                     save_snapshot(expected_serial, led_index, restore_rgb)
                                     driver.set_key_color(led_index, 255, 255, 255)
+                                else:
+                                    # Discard a snapshot left by an interrupted/older toggle.
+                                    # The latest applied theme is now the restore baseline.
+                                    clear_snapshot()
                             else:
                                 log("Ignored Caps monitor config for a different keyboard serial.")
                             config_mtime = changed_at

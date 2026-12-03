@@ -29,7 +29,7 @@ Python is needed only to build the executables, not to run them.
 
 ## Caps Lock colour helper
 
-Apply a lighting pattern or custom colours through this project's Control Center first. It stores the Caps LED index and the last software colour known to the app in `%APPDATA%\mk1300-linux\caps_monitor.json`. Each later theme apply refreshes that baseline. If the new theme is applied while Caps Lock is already on, the helper replaces its pending restore snapshot with the newly saved Caps colour and keeps the LED white. Run the monitor directly or put the supplied BAT in the current user's Startup folder to start it at sign-in.
+Apply a lighting pattern or custom colours through this project's Control Center first. After the device write succeeds, it replaces the Caps LED baseline in `%APPDATA%\mk1300-linux\caps_monitor.json`. The monitor discards any old toggle snapshot when Caps Lock is off; if Caps Lock is already on, it replaces the pending restore snapshot with the newly applied theme colour and keeps the LED white. Run the monitor directly or put the supplied BAT in the current user's Startup folder to start it at sign-in.
 
 When Caps Lock turns on, the helper writes white to the mapped Caps LED and saves a temporary copy of the stored RGB value. When Caps Lock turns off, it restores that saved RGB value. Logs are at `%APPDATA%\mk1300-linux\caps_monitor.log`. Remove the BAT from Startup and stop the monitor process to disable it.
 
