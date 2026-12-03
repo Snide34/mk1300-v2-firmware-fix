@@ -16,7 +16,7 @@ The recovery path uses an explicit mapping from a physical MK1300 key to its MK1
 - Import, export, validate, and apply JSON mapping profiles.
 - Route custom per-key colours, selected lighting patterns, and software-driven animation frames through the direct MK1300 map.
 - Keep the keyboard's existing onboard lighting effects available. Onboard hardware effects use the firmware's own mapping and are not corrected by this software map.
-- Optionally run the Caps Lock colour helper, which turns the mapped Caps LED white while Caps Lock is on and restores the last colour the Control Center saved.
+- Optionally run the Caps Lock colour helper, which turns the mapped Caps LED white while Caps Lock is on and restores the last theme colour saved by this project's Control Center, including a theme change made while Caps Lock is on.
 - Source includes additional controller features such as profiles, macros, and Base/Fn layer controls. They are separate from RGB mapping; key-layer writes are not part of RGB recovery.
 
 ## Download and run
@@ -43,7 +43,7 @@ See [RGB-MAPPING-RECOVERY.md](RGB-MAPPING-RECOVERY.md) for the detailed scope, e
 - The driver can send RGB writes but cannot read the current per-LED colour back from the keyboard. A successful HID acknowledgement is not visual verification.
 - The bundled mapping combines the operator's confirmed initial sequence with the rest of the operator-supplied layout. Check it against your own keyboard before relying on every entry; hardware revisions may differ.
 - Software animations stream colour frames, so the Control Center must stay open while they run. The mapping does not alter animation behavior built into keyboard firmware.
-- The Caps helper restores the last RGB colour saved by this Control Center. It cannot read arbitrary colours set by another app or restore the exact phase of an animation.
+- The keyboard does not expose live RGB readback. The Caps helper tracks palette colours applied through this project's Control Center; it cannot discover a colour chosen in the manufacturer's separate controller or another RGB app, or restore the exact phase of an animation.
 - No firmware flashing, factory reset, or keymap write is part of RGB recovery. No camera-based detection is used.
 
 ## Safety and attribution

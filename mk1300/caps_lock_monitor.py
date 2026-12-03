@@ -108,7 +108,7 @@ def run() -> None:
     expected_serial = config["serial_number"]
     led_index = config["led_index"]
     restore_rgb = tuple(config["restore_rgb"])
-    config_mtime = os.path.getmtime(CONFIG_PATH) if os.path.isfile(CONFIG_PATH) else None
+    config_mtime = os.stat(CONFIG_PATH).st_mtime_ns if os.path.isfile(CONFIG_PATH) else None
     log(f"Monitor started; Caps LED index {led_index}; expected serial {expected_serial or '(not specified)'}.")
 
     while True:
@@ -124,14 +124,23 @@ def run() -> None:
                 state = caps_lock_on()
                 if os.path.isfile(CONFIG_PATH):
                     try:
-                        changed_at = os.path.getmtime(CONFIG_PATH)
+                        changed_at = os.stat(CONFIG_PATH).st_mtime_ns
                         if changed_at != config_mtime:
                             updated = load_config()
                             if updated["serial_number"] == expected_serial:
+                                old_led_index = led_index
+                                old_restore_rgb = restore_rgb
                                 led_index = updated["led_index"]
                                 restore_rgb = tuple(updated["restore_rgb"])
                                 log(f"Reloaded saved Caps LED {led_index} and restore colour.")
                                 if previous is True:
+                                    # The Control Center can apply a new theme while Caps Lock
+                                    # is on. The keyboard has no RGB readback, so the newly
+                                    # saved theme colour is the authoritative restore baseline.
+                                    if old_led_index != led_index:
+                                        old_rgb = read_snapshot(expected_serial, old_led_index) or old_restore_rgb
+                                        driver.set_key_color(old_led_index, *old_rgb)
+                                    save_snapshot(expected_serial, led_index, restore_rgb)
                                     driver.set_key_color(led_index, 255, 255, 255)
                             else:
                                 log("Ignored Caps monitor config for a different keyboard serial.")
