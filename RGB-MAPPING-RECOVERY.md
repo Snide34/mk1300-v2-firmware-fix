@@ -29,11 +29,11 @@ Python is needed only to build the executables, not to run them.
 
 ## Caps Lock colour helper
 
-Apply a lighting pattern or custom colours through this project's Control Center first. After the device write succeeds, it replaces the Caps LED baseline in `%APPDATA%\mk1300-linux\caps_monitor.json`. The monitor discards any old toggle snapshot when Caps Lock is off; if Caps Lock is already on, it replaces the pending restore snapshot with the newly applied theme colour and keeps the LED white. Run the monitor directly or put the supplied BAT in the current user's Startup folder to start it at sign-in.
+When you click **Apply pattern**, after the device write succeeds the Control Center overwrites `restore_rgb` in `%APPDATA%\mk1300-linux\caps_monitor.json` with the Caps key's colour from that pattern (including brightness). The monitor reads that current value directly: Caps Lock on writes white; Caps Lock off writes the latest `restore_rgb`. There is no older per-toggle colour snapshot to override a newly applied pattern. The BAT only starts the monitor; it does not store the colour. Run the BAT at sign-in so the monitor can watch Caps Lock.
 
 When Caps Lock turns on, the helper writes white to the mapped Caps LED and saves a temporary copy of the stored RGB value. When Caps Lock turns off, it restores that saved RGB value. Logs are at `%APPDATA%\mk1300-linux\caps_monitor.log`. Remove the BAT from Startup and stop the monitor process to disable it.
 
-The helper does not run in keyboard firmware; it must be running in Windows. Because the keyboard does not report current RGB values, the saved colour is the last value this Control Center applied, not a live reading from the LED. It cannot detect theme changes made only in the manufacturer's separate controller or another RGB app, nor resume a hardware or software animation at the same phase. For predictable restore, apply the theme through this Control Center and use a static software lighting state.
+The helper does not run in keyboard firmware; it must be running in Windows. Because the keyboard does not report current RGB values, the saved colour comes from the pattern the Control Center applied, not a live read of the LED. It cannot detect theme changes made only in the manufacturer's separate controller or another RGB app, nor resume a hardware or software animation at the same phase. For predictable restore, apply the theme through this Control Center and use a static software lighting state.
 
 ## Build
 

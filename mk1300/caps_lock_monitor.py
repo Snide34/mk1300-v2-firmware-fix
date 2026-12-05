@@ -18,7 +18,6 @@ from mk1300.rgb_mapping import MAX_LED_INDEX  # noqa: E402
 
 
 CONFIG_PATH = os.path.join(CONFIG_DIR, "caps_monitor.json")
-SNAPSHOT_PATH = os.path.join(CONFIG_DIR, "caps_monitor_snapshot.json")
 LOG_PATH = os.path.join(CONFIG_DIR, "caps_monitor.log")
 _MUTEX_HANDLE = None
 
@@ -51,36 +50,6 @@ def load_config() -> dict:
     return payload
 
 
-def read_snapshot(serial_number: str, led_index: int):
-    try:
-        with open(SNAPSHOT_PATH, "r", encoding="utf-8-sig") as stream:
-            payload = json.load(stream)
-        rgb = payload.get("rgb")
-        if (payload.get("serial_number") == serial_number and payload.get("led_index") == led_index
-                and isinstance(rgb, list) and len(rgb) == 3
-                and all(type(channel) is int and 0 <= channel <= 255 for channel in rgb)):
-            return tuple(rgb)
-    except (OSError, ValueError, TypeError):
-        pass
-    return None
-
-
-def save_snapshot(serial_number: str, led_index: int, rgb: tuple[int, int, int]) -> None:
-    os.makedirs(CONFIG_DIR, exist_ok=True)
-    temporary = SNAPSHOT_PATH + ".tmp"
-    with open(temporary, "w", encoding="utf-8") as stream:
-        json.dump({"schema_version": 1, "serial_number": serial_number,
-                   "led_index": led_index, "rgb": list(rgb)}, stream, indent=2)
-    os.replace(temporary, SNAPSHOT_PATH)
-
-
-def clear_snapshot() -> None:
-    try:
-        os.remove(SNAPSHOT_PATH)
-    except FileNotFoundError:
-        pass
-
-
 def caps_lock_on() -> bool:
     return bool(ctypes.windll.user32.GetKeyState(0x14) & 1)
 
@@ -108,7 +77,6 @@ def run() -> None:
     expected_serial = config["serial_number"]
     led_index = config["led_index"]
     restore_rgb = tuple(config["restore_rgb"])
-    config_mtime = os.stat(CONFIG_PATH).st_mtime_ns if os.path.isfile(CONFIG_PATH) else None
     log(f"Monitor started; Caps LED index {led_index}; expected serial {expected_serial or '(not specified)'}.")
 
     while True:
@@ -120,47 +88,43 @@ def run() -> None:
                 raise RuntimeError(f"Connected keyboard serial {actual_serial or '(not reported)'} does not match {expected_serial}.")
             log(f"Connected to MK1300; serial {actual_serial or '(not reported)'}.")
             previous = None
+            last_config_status = None
             while True:
                 state = caps_lock_on()
-                if os.path.isfile(CONFIG_PATH):
-                    try:
-                        changed_at = os.stat(CONFIG_PATH).st_mtime_ns
-                        if changed_at != config_mtime:
-                            updated = load_config()
-                            if updated["serial_number"] == expected_serial:
-                                old_led_index = led_index
-                                old_restore_rgb = restore_rgb
-                                led_index = updated["led_index"]
-                                restore_rgb = tuple(updated["restore_rgb"])
-                                log(f"Reloaded saved Caps LED {led_index} and restore colour.")
-                                if previous is True:
-                                    # A newly applied theme replaces the previous restore
-                                    # colour even while Caps Lock is on.
-                                    if old_led_index != led_index:
-                                        old_rgb = read_snapshot(expected_serial, old_led_index) or old_restore_rgb
-                                        driver.set_key_color(old_led_index, *old_rgb)
-                                    save_snapshot(expected_serial, led_index, restore_rgb)
-                                    driver.set_key_color(led_index, 255, 255, 255)
-                                else:
-                                    # Discard a snapshot left by an interrupted/older toggle.
-                                    # The latest applied theme is now the restore baseline.
-                                    clear_snapshot()
-                            else:
-                                log("Ignored Caps monitor config for a different keyboard serial.")
-                            config_mtime = changed_at
-                    except Exception as error:
+                try:
+                    # Read the current baseline directly. The Control Center replaces this
+                    # file after Apply Pattern succeeds; no old toggle snapshot is used.
+                    updated = load_config()
+                    if updated["serial_number"] == expected_serial:
+                        new_led_index = updated["led_index"]
+                        new_restore_rgb = tuple(updated["restore_rgb"])
+                        if new_led_index != led_index or new_restore_rgb != restore_rgb:
+                            old_led_index = led_index
+                            old_restore_rgb = restore_rgb
+                            led_index = new_led_index
+                            restore_rgb = new_restore_rgb
+                            log(f"Loaded latest applied theme for Caps LED {led_index}: {restore_rgb}.")
+                            if state:
+                                if old_led_index != led_index:
+                                    driver.set_key_color(old_led_index, *old_restore_rgb)
+                                driver.set_key_color(led_index, 255, 255, 255)
+                        last_config_status = None
+                    else:
+                        if last_config_status != "serial mismatch":
+                            log("Ignored Caps monitor config for a different keyboard serial.")
+                        last_config_status = "serial mismatch"
+                except Exception as error:
+                    status = f"config error: {error}"
+                    if last_config_status != status:
                         log(f"Could not reload Caps monitor config: {error}")
+                    last_config_status = status
                 if state != previous:
                     if state:
-                        saved_rgb = read_snapshot(expected_serial, led_index) or restore_rgb
-                        save_snapshot(expected_serial, led_index, saved_rgb)
                         driver.set_key_color(led_index, 255, 255, 255)
-                        log(f"Caps Lock is on; saved pre-toggle RGB {saved_rgb}, then set mapped LED white.")
+                        log("Caps Lock is on; set mapped LED white.")
                     elif previous is True:
-                        saved_rgb = read_snapshot(expected_serial, led_index) or restore_rgb
-                        driver.set_key_color(led_index, *saved_rgb)
-                        clear_snapshot()
-                        log(f"Caps Lock is off; restored saved pre-toggle RGB {saved_rgb}.")
+                        driver.set_key_color(led_index, *restore_rgb)
+                        log(f"Caps Lock is off; restored latest applied theme colour {restore_rgb}.")
                     previous = state
                 time.sleep(0.10)
         except Exception as error:
